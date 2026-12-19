@@ -25,7 +25,7 @@ function ProjectRow({ project }: { project: Project }) {
           <h3 className="font-display text-3xl tracking-[-0.01em] md:text-4xl">{project.title}</h3>
           <p className="mt-3 max-w-[38rem] text-muted">{project.summary}</p>
           {notes.length > 0 && (
-            <ul className="mt-4 font-mono text-xs leading-relaxed text-paper">
+            <ul className="mt-4 font-mono text-[0.8125rem] leading-relaxed text-paper lg:text-xs">
               {notes.map((note) => (
                 <li key={note} className="flex gap-2">
                   <span aria-hidden="true" className="text-accent">
@@ -37,14 +37,14 @@ function ProjectRow({ project }: { project: Project }) {
             </ul>
           )}
           {links.length > 0 && (
-            <p className="mt-3 flex flex-wrap gap-x-7 font-mono text-xs">
+            <p className="mt-2 flex flex-wrap gap-x-7 font-mono text-[0.8125rem] lg:text-xs">
               {links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group/link inline-flex items-center gap-2 py-2"
+                  className="group/link inline-flex min-h-11 items-center gap-2 active:text-accent"
                 >
                   <span className="border-b border-dim transition-colors duration-300 group-hover/link:border-accent">
                     {link.label}
@@ -60,8 +60,10 @@ function ProjectRow({ project }: { project: Project }) {
             </p>
           )}
         </div>
-        <p className="font-mono text-xs leading-relaxed text-muted">{project.stack.join("\u00a0· ")}</p>
-        <p className="font-mono text-xs text-muted xl:text-right">{project.year}</p>
+        <div className="flex items-baseline justify-between gap-6 font-mono text-xs text-muted xl:contents">
+          <p className="leading-relaxed">{project.stack.join("\u00a0· ")}</p>
+          <p className="xl:text-right">{project.year}</p>
+        </div>
       </div>
 
       <Collage rows={project.shots} title={project.title} />

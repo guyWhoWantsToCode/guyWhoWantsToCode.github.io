@@ -16,6 +16,9 @@
   --ease-out-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Phones held sideways: very little height to work with. */
+@custom-variant short (@media (max-height: 500px));
+
 @layer base {
   html {
     background: var(--color-ink);
@@ -23,6 +26,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -58,10 +64,24 @@ html {
 
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  @media (min-width: 64rem) and (pointer: fine) {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* Page side margins, widened where a notch or rounded corner would cut into the text. */
+@utility page-x {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  @media (min-width: 48rem) {
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
+  }
 }
 
 @keyframes blink {

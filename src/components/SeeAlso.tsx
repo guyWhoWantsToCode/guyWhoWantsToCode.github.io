@@ -24,7 +24,7 @@ export function SeeAlso() {
                     href={link.href}
                     target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noreferrer"
-                    className="bg-[linear-gradient(var(--color-accent),var(--color-accent))] bg-[length:0%_2px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 ease-out-editorial hover:bg-[length:100%_2px]"
+                    className="inline-block py-1 active:text-accent bg-[linear-gradient(var(--color-accent),var(--color-accent))] bg-[length:0%_2px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 ease-out-editorial hover:bg-[length:100%_2px]"
                   >
                     {label}
                   </a>

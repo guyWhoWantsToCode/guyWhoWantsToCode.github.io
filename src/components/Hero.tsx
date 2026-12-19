@@ -30,7 +30,7 @@ export function Hero() {
     <section
       id="name"
       aria-label="Introduction"
-      className="flex min-h-[100svh] flex-col px-5 pb-14 pt-5 md:px-10 md:pb-20"
+      className="flex min-h-[100svh] flex-col page-x pb-18 pt-[max(1.25rem,env(safe-area-inset-top))] md:pb-22 short:pb-16"
     >
       <motion.header
         {...fade(0.05)}
@@ -41,11 +41,11 @@ export function Hero() {
         <span className="text-right">{header}</span>
       </motion.header>
 
-      <motion.p {...fade(0.2)} className="mx-auto mt-3 w-full max-w-[88rem] font-mono text-xs text-muted">
+      <motion.p {...fade(0.2)} className="mx-auto mt-3 w-full max-w-[88rem] whitespace-nowrap font-mono text-xs text-muted max-[340px]:text-[11px]">
         Last login: {login || " "} on ttys001
       </motion.p>
 
-      <div className="mx-auto mt-auto grid w-full max-w-[88rem] gap-y-6 pt-24 md:grid-cols-[11rem_1fr] lg:grid-cols-[15rem_1fr]">
+      <div className="mx-auto mt-auto grid w-full max-w-[88rem] gap-y-6 pt-24 short:pt-6 md:grid-cols-[8.5rem_1fr] lg:grid-cols-[15rem_1fr]">
         <motion.p {...fade(0.3)} className="label-mono font-medium md:pt-[1.6vw]">
           Name
         </motion.p>
@@ -53,7 +53,7 @@ export function Hero() {
         <div className="min-w-0">
           <h1
             aria-label={profile.name}
-            className="font-display text-[18vw] md:text-[clamp(4.25rem,14.5vw,14.5rem)] font-[370] leading-[0.84] tracking-[-0.04em]"
+            className="font-display text-[18vw] md:text-[clamp(4.25rem,min(14.5vw,27svh),14.5rem)] short:text-[22svh] md:short:text-[22svh] font-[370] leading-[0.84] tracking-[-0.04em]"
           >
             {words.map((word, i) => (
               // Padding gives ascenders and descenders room inside the mask; the margins cancel it out.
@@ -81,20 +81,20 @@ export function Hero() {
             initial={{ opacity: 0, y: reduce ? 0 : 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.85, ease: EASE }}
-            className="mt-5 font-display text-[clamp(1.35rem,2.4vw,2.25rem)] italic leading-tight text-muted"
+            className="mt-5 short:mt-2 font-display text-[clamp(1.35rem,2.4vw,2.25rem)] italic leading-tight text-muted"
           >
             &mdash; {profile.role}
           </motion.p>
         </div>
       </div>
 
-      <div className="mx-auto mt-16 grid w-full max-w-[88rem] gap-y-4 md:mt-20 md:grid-cols-[11rem_1fr] lg:grid-cols-[15rem_1fr]">
+      <div className="mx-auto mt-16 short:mt-6 grid w-full max-w-[88rem] gap-y-4 md:mt-20 md:short:mt-6 md:grid-cols-[8.5rem_1fr] lg:grid-cols-[15rem_1fr]">
         <motion.p {...fade(1.05)} className="label-mono font-medium">
           Synopsis
         </motion.p>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Synopsis startDelay={reduce ? 0 : 1250} />
-          <motion.p {...fade(1.6)} className="hidden font-mono text-xs text-muted md:block">
+          <motion.p {...fade(1.6)} className="hidden shrink-0 font-mono text-xs text-muted lg:pointer-fine:block">
             Press <kbd className="border border-rule px-1.5 py-0.5 text-paper">j</kbd>{" "}
             <kbd className="border border-rule px-1.5 py-0.5 text-paper">k</kbd> to move between sections
           </motion.p>

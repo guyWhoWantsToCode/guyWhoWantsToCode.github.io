@@ -10,8 +10,8 @@ interface ManSectionProps {
 /** Shared man-page layout: a sticky heading in the left gutter, body indented beside it. */
 export function ManSection({ id, label, children }: ManSectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="border-t border-rule px-5 md:px-10">
-      <div className="mx-auto grid max-w-[88rem] gap-y-10 py-24 md:grid-cols-[11rem_1fr] md:py-36 lg:grid-cols-[15rem_1fr]">
+    <section id={id} aria-labelledby={`${id}-heading`} className="border-t border-rule page-x">
+      <div className="mx-auto grid max-w-[88rem] gap-y-10 py-20 md:grid-cols-[8.5rem_1fr] md:py-28 lg:py-36 short:py-16 lg:grid-cols-[15rem_1fr]">
         <h2
           id={`${id}-heading`}
           className="label-mono self-start font-medium text-paper md:sticky md:top-12"

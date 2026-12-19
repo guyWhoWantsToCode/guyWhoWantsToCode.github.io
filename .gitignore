@@ -1,5 +1,7 @@
 node_modules
 dist
+public/projects/*-480w.webp
+public/projects/*-960w.webp
 *.tsbuildinfo
 .claude
 NOTES.md

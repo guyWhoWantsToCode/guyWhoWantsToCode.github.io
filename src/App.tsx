@@ -54,7 +54,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <main className="pb-8">
+      <main>
         <Hero />
         <Description />
         <CodeBand />

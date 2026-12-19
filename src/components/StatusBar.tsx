@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "../content/profile";
 import { SECTIONS, type SectionId } from "../lib/sections";
@@ -43,18 +43,81 @@ export function StatusBar() {
     return () => page.kill();
   }, []);
 
+  // Phones and upright tablets: the section name opens a list of sections.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const bar = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!bar.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const goTo = (id: SectionId) => {
+    setMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) scrollToElement(el);
+  };
+
   const activeLabel = SECTIONS.find((s) => s.id === active)?.label ?? "";
 
   return (
     <motion.div
+      ref={bar}
       initial={{ y: reduce ? 0 : "100%" }}
       animate={{ y: 0 }}
       transition={{ duration: 0.7, delay: reduce ? 0 : 1.4, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 bottom-0 z-50 flex h-8 items-stretch border-t border-rule bg-surface font-mono text-[11px] tracking-wide text-muted"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-rule bg-surface pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] font-mono text-xs tracking-wide text-muted lg:pointer-fine:text-[11px]"
     >
+      {menuOpen && (
+        <nav
+          id="section-menu"
+          aria-label="Sections"
+          className="absolute inset-x-0 bottom-full border-t border-rule bg-surface sm:grid sm:grid-cols-3 short:grid short:grid-cols-3 lg:hidden"
+        >
+          {SECTIONS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => goTo(id)}
+              aria-current={id === active ? "true" : undefined}
+              className={`flex min-h-12 w-full items-center gap-3 border-b border-rule px-4 text-left text-sm active:text-accent ${
+                id === active ? "text-paper" : ""
+              }`}
+            >
+              <span aria-hidden="true" className={id === active ? "text-accent" : "invisible"}>
+                &gt;
+              </span>
+              {label.toLowerCase()}
+            </button>
+          ))}
+        </nav>
+      )}
+      <div className="flex h-11 items-stretch lg:pointer-fine:h-8">
       <span className="flex items-center bg-accent px-3 font-medium text-ink">MAN</span>
-      <span className="flex items-center border-r border-rule px-3 text-paper">{profile.handle}(1)</span>
-      <span className="flex items-center px-3" aria-live="polite">
+      <span className="flex items-center border-r border-rule px-3 text-paper max-[380px]:hidden">{profile.handle}(1)</span>
+      <button
+        type="button"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-expanded={menuOpen}
+        aria-controls="section-menu"
+        aria-label={`Sections, now at ${activeLabel.toLowerCase()}`}
+        className="flex flex-1 items-center gap-2 px-3 text-paper active:text-accent lg:hidden"
+      >
+        {activeLabel}
+        <span aria-hidden="true" className={`text-accent transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`}>
+          ^
+        </span>
+      </button>
+      <span className="hidden items-center px-3 lg:flex" aria-live="polite">
         {activeLabel}
       </span>
 
@@ -63,10 +126,7 @@ export function StatusBar() {
           <button
             key={id}
             type="button"
-            onClick={() => {
-              const el = document.getElementById(id);
-              if (el) scrollToElement(el);
-            }}
+            onClick={() => goTo(id)}
             className={`flex cursor-pointer items-center px-3 transition-colors duration-200 hover:text-paper ${
               id === active ? "text-paper" : ""
             }`}
@@ -76,12 +136,13 @@ export function StatusBar() {
         ))}
       </nav>
 
-      <span className="ml-auto flex items-center border-l border-rule px-3 tabular-nums lg:ml-0">
+      <span className="ml-auto hidden items-center border-l border-rule px-3 tabular-nums sm:flex lg:ml-0">
         Ln {line}
       </span>
       <span className="flex w-14 items-center justify-end border-l border-rule px-3 tabular-nums text-paper">
         {formatPosition(progress)}
       </span>
+      </div>
     </motion.div>
   );
 }
